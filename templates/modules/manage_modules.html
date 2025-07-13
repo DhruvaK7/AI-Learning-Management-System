@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-7xl mx-auto p-6">
+  <!-- header -->
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+    <h1 class="text-3xl font-bold mb-4 sm:mb-0">Modules</h1>
+    <div class="flex space-x-2">
+      <!-- Download All -->
+      <a
+        href="{{ url_for('download_all_modules', course_id=course_id) }}"
+        class="flex items-center space-x-1 bg-purple-600 hover:bg-purple-700 text-white font-semibold px-4 py-2 rounded-lg shadow"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+        </svg>
+        <span>Download All</span>
+      </a>
+      <!-- New Module -->
+      <a
+        href="{{ url_for('create_module', course_id=course_id) }}"
+        class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-lg shadow flex items-center space-x-1"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 4v16m8-8H4"/>
+        </svg>
+        <span>New Module</span>
+      </a>
+    </div>
+  </div>
+
+  {% if not modules %}
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 text-yellow-700 p-4 rounded-lg">
+      No modules have been added yet. Click “New Module” to get started.
+    </div>
+  {% else %}
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for m in modules %}
+      <div class="bg-white rounded-xl shadow p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-semibold">Week {{ m.week_number }}</h2>
+            <span class="text-sm text-gray-500">{{ m.files|length }} files</span>
+          </div>
+          <p class="text-gray-700 mb-4">{{ m.description }}</p>
+        </div>
+
+        {% if m.files %}
+        <details class="mb-4">
+          <summary class="cursor-pointer text-gray-600 hover:text-gray-800">
+            View attachments
+          </summary>
+          <ul class="mt-2 space-y-2 ml-4">
+            {% for f in m.files %}
+            <li>
+              <a href="/{{ f.file_url }}" download
+                 class="text-blue-600 hover:underline truncate block">
+                {{ f.original_filename }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+
+        <div class="mt-auto flex flex-wrap gap-2 text-sm">
+          {# single-module download #}
+          {% if m.files %}
+          <a
+            href="{{ url_for('download_module_files',
+                             course_id=course_id,
+                             module_id=m.id) }}"
+            class="flex items-center space-x-1 bg-purple-100 hover:bg-purple-200 text-purple-700 px-3 py-1 rounded-full"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                 viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+            </svg>
+            <span>Download</span>
+          </a>
+          {% endif %}
+
+          <a
+            href="{{ url_for('edit_module', course_id=course_id, module_id=m.id) }}"
+            class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded-full"
+          >Edit</a>
+
+          <form
+            action="{{ url_for('delete_module', course_id=course_id, module_id=m.id) }}"
+            method="post"
+            onsubmit="return confirm('Delete module #{{ m.week_number }}?');"
+          >
+            <button
+              type="submit"
+              class="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1 rounded-full"
+            >Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

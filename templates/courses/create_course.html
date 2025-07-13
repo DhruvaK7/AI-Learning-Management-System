@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-10">
+  <h1 class="text-xl font-bold mb-4">Create New Course</h1>
+  <form method="POST" class="bg-white shadow p-4 rounded space-y-4">
+    <input type="text" name="course_name" placeholder="Course Name" required class="w-full border px-3 py-2 rounded" />
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Create Course</button>
+  </form>
+</div>
+{% endblock %}

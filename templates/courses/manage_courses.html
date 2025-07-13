@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto p-6 space-y-6">
+
+  <!-- Header + New Course Button -->
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold text-gray-800">Manage Courses</h1>
+    <a href="{{ url_for('create_course') }}"
+       class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+           viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4v16m8-8H4" />
+      </svg>
+      <span>Add New Course</span>
+    </a>
+  </div>
+
+  <!-- Courses Table -->
+  {% if courses %}
+  <div class="bg-white rounded-lg shadow overflow-x-auto">
+    <table class="min-w-full table-auto">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
+            Name
+          </th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
+            Enrolled
+          </th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
+            Modules
+          </th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
+            Assignments
+          </th>
+          <th class="px-6 py-3 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        {% for course in courses %}
+        <tr>
+          <!-- Course Name & Description -->
+          <td class="px-6 py-4 whitespace-nowrap">
+            <a href="{{ url_for('tutor_course_landing', course_id=course.id) }}"
+               class="text-blue-600 hover:underline font-medium">
+              {{ course.name }}
+            </a>
+            {% if course.description %}
+              <p class="text-gray-500 text-sm truncate max-w-xs">
+                {{ course.description }}
+              </p>
+            {% endif %}
+          </td>
+
+          <!-- Enrolled Count -->
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+            {{ course.students_count }}
+          </td>
+
+          <!-- Modules Count -->
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+            {{ course.modules_count }}
+          </td>
+
+          <!-- Assignments Count -->
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+            {{ course.assignments_count }}
+          </td>
+
+          <!-- Actions: Edit & Delete -->
+          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+            <!-- Edit Link -->
+            <a href="{{ url_for('edit_course', course_id=course.id) }}"
+               class="text-indigo-600 hover:text-indigo-900">
+              Edit
+            </a>
+
+            <!-- Delete Form -->
+            <form method="POST"
+                  action="{{ url_for('delete_course', course_id=course.id) }}"
+                  class="inline-block"
+                  onsubmit="return confirm('Delete this course?');">
+              <button type="submit"
+                      class="text-red-600 hover:text-red-900">
+                Delete
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <!-- Empty State -->
+  <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+    <p>No courses found. Click “Add New Course” to get started.</p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

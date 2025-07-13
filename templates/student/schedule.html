@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 space-y-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-2xl font-bold">{{ course.name }} – Schedule</h1>
+    <a href="{{ url_for('student_course_landing', course_id=course.id) }}"
+       class="text-gray-600 hover:underline text-sm">← Back to Course</a>
+  </div>
+
+  {% if schedule %}
+  <div class="bg-white rounded-lg shadow overflow-x-auto">
+    <table class="min-w-full table-auto">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Day</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Time</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Topic</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        {% for item in schedule %}
+        <tr>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{{ item.day }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{{ item.time }}</td>
+          <td class="px-6 py-4 text-sm text-gray-800">{{ item.topic }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+      <p>No schedule is available yet for this course.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

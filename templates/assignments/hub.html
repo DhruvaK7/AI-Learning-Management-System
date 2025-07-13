@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-7xl mx-auto mt-8">
+  <!-- Back to Dashboard -->
+  <a
+    href="{{ url_for('tutor_dashboard') if user_role=='tutor' else url_for('student_dashboard') }}"
+    class="inline-block text-gray-600 hover:text-gray-800 mb-4 bg-gray-100 px-3 py-1 rounded"
+  >← Back to Dashboard</a>
+
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">Assignments</h1>
+    <a
+      href="{{ url_for('create_assignment', course_id=course_id) }}"
+      class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700"
+    >
+      + New Assignment
+    </a>
+  </div>
+
+  {# Upcoming Assignments #}
+  {% if upcoming %}
+    <h2 class="text-2xl font-semibold mb-4">Upcoming Assignments</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      {% for a in upcoming %}
+        <div class="bg-white rounded-lg shadow p-6 space-y-4">
+          <h3 class="text-xl font-semibold">{{ a.title }}</h3>
+          <p class="text-gray-600">Due {{ a.due_date.strftime('%Y-%m-%d %H:%M') }}</p>
+
+          {# View attachments dropdown #}
+          {% if a.files %}
+            <details class="mb-2">
+              <summary class="cursor-pointer text-gray-600 hover:text-gray-800">
+                View attachments
+              </summary>
+              <ul class="mt-2 ml-4 space-y-1">
+                {% for f in a.files %}
+                  <li>
+                    <a
+                      href="/{{ f.file_url }}"
+                      download
+                      class="text-blue-600 hover:underline truncate block"
+                    >
+                      {{ f.original_filename }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% endif %}
+
+          <div class="flex space-x-2">
+            <a
+              href="{{ url_for('view_assignment', course_id=course_id, assignment_id=a.id) }}"
+              class="px-3 py-1 bg-blue-100 text-blue-700 rounded"
+            >View</a>
+
+            <a
+              href="{{ url_for('edit_assignment', course_id=course_id, assignment_id=a.id) }}"
+              class="px-3 py-1 bg-green-100 text-green-700 rounded"
+            >Edit</a>
+
+            <form
+              action="{{ url_for('delete_assignment', course_id=course_id, assignment_id=a.id) }}"
+              method="POST"
+              onsubmit="return confirm('Delete this assignment?');"
+            >
+              <button
+                type="submit"
+                class="px-3 py-1 bg-red-100 text-red-700 rounded"
+              >Delete</button>
+            </form>
+
+            <a
+              href="{{ url_for('assignment_submissions', course_id=course_id, assignment_id=a.id) }}"
+              class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded hover:bg-yellow-200"
+            >Submissions</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# Past Assignments #}
+  {% if past %}
+    <h2 class="text-2xl font-semibold mb-4">Past Assignments</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for a in past %}
+        <div class="bg-white rounded-lg shadow p-6 space-y-4">
+          <h3 class="text-xl font-semibold">{{ a.title }}</h3>
+          <p class="text-gray-600">Due {{ a.due_date.strftime('%Y-%m-%d %H:%M') }}</p>
+
+          {% if a.files %}
+            <details class="mb-2">
+              <summary class="cursor-pointer text-gray-600 hover:text-gray-800">
+                View attachments
+              </summary>
+              <ul class="mt-2 ml-4 space-y-1">
+                {% for f in a.files %}
+                  <li>
+                    <a
+                      href="/{{ f.file_url }}"
+                      download
+                      class="text-blue-600 hover:underline truncate block"
+                    >
+                      {{ f.original_filename }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% endif %}
+
+          <div class="flex space-x-2">
+            <a
+              href="{{ url_for('view_assignment', course_id=course_id, assignment_id=a.id) }}"
+              class="px-3 py-1 bg-blue-100 text-blue-700 rounded"
+            >View</a>
+
+            <a
+              href="{{ url_for('edit_assignment', course_id=course_id, assignment_id=a.id) }}"
+              class="px-3 py-1 bg-green-100 text-green-700 rounded"
+            >Edit</a>
+
+            <form
+              action="{{ url_for('delete_assignment', course_id=course_id, assignment_id=a.id) }}"
+              method="POST"
+              onsubmit="return confirm('Delete this assignment?');"
+            >
+              <button
+                type="submit"
+                class="px-3 py-1 bg-red-100 text-red-700 rounded"
+              >Delete</button>
+            </form>
+
+            <a
+              href="{{ url_for('assignment_submissions', course_id=course_id, assignment_id=a.id) }}"
+              class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded hover:bg-yellow-200"
+            >Submissions</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# If no assignments at all #}
+  {% if not upcoming and not past %}
+    <p class="text-gray-600">No assignments yet. Create one above.</p>
+  {% endif %}
+</div>
+{% endblock %}

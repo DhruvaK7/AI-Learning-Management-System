@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto mt-8">
+  <!-- Back link -->
+  <a href="{{ url_for('course_assignments', course_id=course_id) }}"
+     class="inline-block text-gray-600 hover:text-gray-800 mb-4">
+    ← Back to Assignments
+  </a>
+
+  <div class="bg-white shadow-lg rounded-lg p-6">
+    <h1 class="text-2xl font-semibold mb-6">Create New Assignment</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      <!-- Title & Due Date Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="title" class="block text-sm font-medium text-gray-700">Title <span class="text-red-500">*</span></label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            required
+            class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+            placeholder="e.g. Chapter 1 Homework"
+          />
+        </div>
+
+        <div>
+          <label for="due_date" class="block text-sm font-medium text-gray-700">Due Date & Time <span class="text-red-500">*</span></label>
+          <input
+            id="due_date"
+            name="due_date"
+            type="datetime-local"
+            required
+            class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+          />
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+          placeholder="Optional details or instructions..."
+        ></textarea>
+      </div>
+
+      <!-- File Upload -->
+      <div>
+        <label for="files" class="block text-sm font-medium text-gray-700">Attach Files</label>
+        <p class="text-xs text-gray-500 mb-1">You can upload multiple PDFs or DOCs.</p>
+        <input
+          id="files"
+          name="files"
+          type="file"
+          multiple
+          accept=".pdf,.doc,.docx"
+          class="block w-full text-gray-700"
+        />
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex space-x-4">
+        <button
+          type="submit"
+          class="px-6 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          Save Assignment
+        </button>
+        <a
+          href="{{ url_for('course_assignments', course_id=course_id) }}"
+          class="px-6 py-2 bg-gray-200 text-gray-700 font-medium rounded-md hover:bg-gray-300"
+        >
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

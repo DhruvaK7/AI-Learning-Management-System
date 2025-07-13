@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-6 space-y-8">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <h1 class="text-4xl font-extrabold text-gray-800">Student Dashboard</h1>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Total Courses -->
+    <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4">
+      <div class="p-3 bg-blue-100 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l4 4 4-4m0-5l-4-4-4 4"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-gray-500">My Courses</p>
+        <p class="mt-1 text-2xl font-bold text-gray-800">{{ courses|length }}</p>
+      </div>
+    </div>
+
+    <!-- Upcoming Assignment -->
+    <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4">
+      <div class="p-3 bg-indigo-100 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6 1a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-gray-500">Pending Assignments</p>
+        <p class="mt-1 text-2xl font-bold text-gray-800">{{ upcoming_assignments|length }}</p>
+      </div>
+    </div>
+
+    <!-- Next Class -->
+    <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4">
+      <div class="p-3 bg-green-100 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-gray-500">Next Class</p>
+        {% if next_class %}
+          <p class="mt-1 text-gray-800">{{ next_class.title }}<br/><span class="text-sm text-gray-600">{{ next_class.date.strftime('%b %d • %I:%M %p') }}</span></p>
+        {% else %}
+          <p class="mt-1 text-gray-800">—</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Recent Grade -->
+    <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4">
+      <div class="p-3 bg-yellow-100 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m2 8H7a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-gray-500">Recent Grade</p>
+        {% if recent_grade %}
+          <p class="mt-1 text-gray-800">{{ recent_grade.assignment }}: <span class="font-bold">{{ recent_grade.score }}</span></p>
+        {% else %}
+          <p class="mt-1 text-gray-800">—</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- My Courses List -->
+  <div class="space-y-6">
+    <h2 class="text-2xl font-semibold text-gray-800">My Courses</h2>
+    {% if courses %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for c in courses %}
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">
+            <a href="{{ url_for('student_course_landing', course_id=c.id) }}"
+               class="hover:underline">{{ c.name }}</a>
+          </h3>
+          {% if c.description %}
+            <p class="text-gray-600 mb-4 line-clamp-2">{{ c.description }}</p>
+          {% endif %}
+          <a href="{{ url_for('student_course_landing', course_id=c.id) }}"
+             class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+            Go to Course
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+        <p>You’re not enrolled in any courses yet. Contact your tutor to get started.</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Upcoming Assignments -->
+  <div class="space-y-6">
+    <h2 class="text-2xl font-semibold text-gray-800">Upcoming Assignments</h2>
+    {% if upcoming_assignments %}
+      <ul class="space-y-4">
+        {% for a in upcoming_assignments %}
+        <li class="bg-white p-4 rounded-lg shadow flex justify-between items-center">
+          <div>
+            <p class="font-medium">{{ a.title }}</p>
+            <p class="text-sm text-gray-600">{{ a.due_date.strftime('%b %d • %I:%M %p') }}</p>
+          </div>
+          <a href="{{ url_for('view_assignment', course_id=a.course_id, assignment_id=a.id) }}"
+             class="text-indigo-600 hover:underline text-sm">
+            View
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-gray-600">No upcoming assignments.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

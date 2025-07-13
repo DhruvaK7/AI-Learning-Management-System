@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto mt-8">
+  <!-- ← Back to Course Landing -->
+  <a
+    href="{{ url_for('student_course_landing', course_id=course_id) }}"
+    class="inline-block text-gray-600 hover:underline mb-4"
+  >← Back to Course</a>
+
+  <div class="bg-white shadow-lg rounded-lg p-8 space-y-6">
+    <!-- Class Title -->
+    <h1 class="text-3xl font-bold text-gray-800">{{ cls.title }}</h1>
+
+    <!-- Optional description -->
+    {% if cls.description %}
+      <p class="text-gray-700">{{ cls.description }}</p>
+    {% endif %}
+
+    <!-- Times -->
+    <div class="space-y-1 text-gray-600">
+      <p><strong>Starts:</strong> {{ cls.start_time.strftime('%Y-%m-%d %I:%M %p') }}</p>
+      <p><strong>Ends: </strong> {{ cls.end_time.strftime('%Y-%m-%d %I:%M %p') }}</p>
+    </div>
+
+    <!-- Meeting Link -->
+    {% if cls.meeting_link %}
+      <a
+        href="{{ cls.meeting_link }}"
+        target="_blank"
+        class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow"
+      >
+        <!-- Video‐camera icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+             stroke-linejoin="round" stroke-width="2"
+             d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M4 6h8a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z"/>
+        </svg>
+        Join Class
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

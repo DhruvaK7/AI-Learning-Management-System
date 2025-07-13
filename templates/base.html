@@ -1,0 +1,104 @@
+{# templates/base.html #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% if is_login_page %}LMS Login{% else %}LMS{% endif %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body
+  class="
+    bg-gray-100 text-gray-900
+    {% if is_login_page %}
+      flex items-center justify-center h-screen overflow-hidden
+    {% else %}
+      h-screen flex min-h-screen overflow-y-auto
+    {% endif %}
+  "
+>
+  {% if not is_login_page %}
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex-shrink-0">
+      <div class="p-6">
+        <h1 class="text-2xl font-semibold mb-8">LMS</h1>
+        <ul class="space-y-4">
+          <li>
+            <a
+              href="{{ url_for('tutor_dashboard') if user_role=='tutor' else url_for('student_dashboard') }}"
+              class="block px-4 py-2 rounded hover:bg-gray-100
+                     {% if request.endpoint in ['tutor_dashboard','student_dashboard'] %}bg-gray-200{% endif %}"
+            >
+              Dashboard
+            </a>
+          </li>
+          {% if user_role=='tutor' %}
+          <li>
+            <a
+              href="{{ url_for('manage_students') }}"
+              class="block px-4 py-2 rounded hover:bg-gray-100
+                     {% if request.endpoint.startswith('manage_students') %}bg-gray-200{% endif %}"
+            >
+              Students
+            </a>
+          </li>
+          {% endif %}
+          <li>
+            <a
+              href="{% if user_role=='tutor' %}
+                        {{ url_for('manage_courses') }}
+                     {% else %}
+                        {{ url_for('student_courses') }}
+                     {% endif %}"
+              class="block px-4 py-2 rounded hover:bg-gray-100
+                     {% if user_role=='tutor' and request.endpoint.startswith('manage_courses') %}bg-gray-200{% 
+                        elif user_role!='tutor' and request.endpoint.startswith('student_courses') %}
+                        bg-gray-200
+                     {% endif %}"
+            >
+              Courses
+            </a>
+          </li>
+          <!-- more links here… -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <div class="flex-1 flex flex-col">
+      <!-- TOP BAR -->
+      <header class="bg-white shadow p-4 flex justify-between items-center">
+        {# Back to Dashboard button #}
+        <a
+          href="{{ url_for('tutor_dashboard') if user_role=='tutor' else url_for('student_dashboard') }}"
+          class="inline-flex items-center space-x-2 bg-gray-100 hover:bg-gray-200
+                 text-gray-800 font-semibold px-3 py-1 rounded-lg focus:outline-none"
+        >
+          <span>Back to Dashboard</span>
+        </a>
+
+        <div class="space-x-4">
+          <a href="{{ url_for('logout') }}"
+             class="text-gray-600 hover:underline">Logout</a>
+        </div>
+      </header>
+    {% endif %}
+
+  <!-- PAGE CONTENT -->
+  <main
+    class="
+      {% if is_login_page %}
+        w-full max-w-sm p-0
+      {% else %}
+        flex-1 p-6 max-w-7xl mx-auto
+      {% endif %}
+    "
+  >
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if not is_login_page %}
+    </div> {# close main-wrapper #}
+  {% endif %}
+</body>
+</html>

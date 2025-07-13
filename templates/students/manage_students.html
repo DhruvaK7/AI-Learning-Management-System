@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 space-y-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-800">All Students</h1>
+    <a href="{{ url_for('create_student') }}"
+       class="inline-flex items-center space-x-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg shadow">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      <span>Add Student</span>
+    </a>
+  </div>
+
+  {% if students %}
+  <div class="bg-white rounded-lg shadow overflow-x-auto">
+    <table class="min-w-full table-auto">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Name</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Email</th>
+          <th class="px-6 py-3 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        {% for s in students %}
+        <tr>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{{ s.name }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{{ s.email }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+            <a href="{{ url_for('view_student', student_id=s.id) }}"
+               class="text-blue-600 hover:underline">View</a>
+            <a href="{{ url_for('edit_student', student_id=s.id) }}"
+               class="text-indigo-600 hover:underline">Edit</a>
+            <form method="POST"
+                  action="{{ url_for('delete_student', student_id=s.id) }}"
+                  class="inline-block"
+                  onsubmit="return confirm('Delete this student?');">
+              <button type="submit" class="text-red-600 hover:underline">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+    <p>No students found. Click “Add Student” above to get started.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

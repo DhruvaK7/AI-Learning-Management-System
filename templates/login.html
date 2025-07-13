@@ -1,0 +1,94 @@
+{# templates/login.html #}
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="w-full max-w-sm mx-auto mt-16">
+    <div class="bg-white p-8 rounded-lg shadow-md">
+      <h2 class="text-2xl font-bold text-center mb-6">Nexuno LMS Login</h2>
+
+      {% if error %}
+        <div class="mb-4 text-red-600 font-medium">
+          {{ error }}
+        </div>
+      {% endif %}
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring"
+          />
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            required
+            class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700"
+        >
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Full Firebase config, including storageBucket, messagingSenderId, appId, measurementId
+    const firebaseConfig = {
+        apiKey: "AIzaSyDsdOdxjCAvuNuvPyEIJzvM6ZXReILZ6jQ",
+        authDomain: "nexunotuitionlms.firebaseapp.com",
+        projectId: "nexunotuitionlms",
+        storageBucket: "nexunotuitionlms.appspot.com",
+        messagingSenderId: "352420133572",
+        appId: "1:352420133572:web:56e57cc5357c8330562791",
+        measurementId: "G-04LLLD1QXB"
+    };
+
+  // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("loginForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = form.email.value;
+      const password = form.password.value;
+
+        signInWithEmailAndPassword(auth, email, password)
+        .then(userCred => userCred.user.getIdToken(true))
+        .then(idToken => {
+          const post = document.createElement("form");
+          post.method = "POST";
+          post.action = "/login";
+
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = "idToken";
+          input.value = idToken;
+
+          post.appendChild(input);
+          document.body.appendChild(post);
+          post.submit();
+        })
+        .catch(err => {
+          console.error("Auth error:", err.code, err.message);
+          const errDiv = document.getElementById("jsError");
+          errDiv.textContent = err.message;
+          errDiv.classList.remove("hidden");        });
+     });
+    </script>
+{% endblock %}

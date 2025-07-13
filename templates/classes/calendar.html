@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+
+  <!-- Header + Back Link -->
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-800">Classes Calendar</h1>
+    <a href="{{ url_for('tutor_dashboard') }}"
+       class="text-gray-600 hover:underline text-sm">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+  <!-- Calendar Widget Placeholder -->
+  <div id="calendar" class="bg-white rounded-lg shadow p-4 mb-6">
+    {# integrate a JS calendar here (e.g. FullCalendar) #}
+  </div>
+
+  <!-- Upcoming Classes Table -->
+  {% if upcoming %}
+    <div class="bg-white rounded-lg shadow overflow-x-auto">
+      <table class="min-w-full table-auto">
+        <thead>
+          <tr class="bg-gray-50">
+            <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wide">
+              When
+            </th>
+            <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wide">
+              Title
+            </th>
+            <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wide">
+              Course
+            </th>
+            <th class="px-6 py-3 text-right text-sm font-medium text-gray-500 uppercase tracking-wide">
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          {% for cls in upcoming %}
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
+              {{ cls.start_time.strftime('%b %d, %I:%M %p') }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
+              {{ cls.title }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
+              {{ cls.course_name }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+              <a href="{{ url_for('edit_class',
+                                   course_id=cls.course_id,
+                                   class_id=cls.id) }}"
+                 class="text-indigo-600 hover:underline">
+                Edit Class Details
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+      <p>No upcoming classes scheduled.</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

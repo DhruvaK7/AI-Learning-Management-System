@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-xl mx-auto p-6 bg-white rounded-lg shadow space-y-6">
+  <h1 class="text-2xl font-bold">Manage Enrollments for “{{ course.name }}”</h1>
+
+  <!-- Enroll New -->
+  <form method="POST" class="space-y-4">
+    <label class="block text-sm font-medium text-gray-700">Add Student</label>
+    <select name="student_email" required
+            class="w-full border rounded p-2">
+      <option value="" disabled selected>Select a student…</option>
+      {% for s in available_students %}
+      <option value="{{ s }}">{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit"
+            class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded">
+      Enroll Student
+    </button>
+  </form>
+
+  <!-- List Enrolled -->
+  <h2 class="text-xl font-semibold">Currently Enrolled</h2>
+  {% if not enrolled %}
+    <p class="text-gray-600">No students enrolled yet.</p>
+  {% else %}
+    <ul class="space-y-2">
+      {% for email in enrolled %}
+      <li class="flex justify-between items-center bg-gray-100 p-3 rounded">
+        <span class="font-medium">{{ email }}</span>
+        <form method="POST"
+              action="{{ url_for('remove_enrollment', course_id=course_id) }}"
+              onsubmit="return confirm('Remove {{ email }}?');">
+          <input type="hidden" name="student_email" value="{{ email }}">
+          <button type="submit"
+                  class="text-red-600 hover:underline text-sm">
+            Remove
+          </button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

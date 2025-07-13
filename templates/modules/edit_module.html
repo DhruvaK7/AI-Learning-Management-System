@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-xl mx-auto p-6 bg-white shadow rounded">
+  <h1 class="text-2xl font-bold mb-6">
+    Edit Module – Week {{ module.week_number }}
+  </h1>
+
+  {# ─── Hidden delete‐file forms ───────────────────────────────────────── #}
+  {% for f in files %}
+    <form
+      id="del-mod-file-{{ f.id }}"
+      action="{{ url_for('delete_module_file',
+                         course_id=course_id,
+                         module_id=module.id,
+                         file_id=f.id) }}"
+      method="POST"
+      style="display:none"
+    ></form>
+  {% endfor %}
+
+  {# ─── Main Edit Form ───────────────────────────────────────────────────── #}
+  <form 
+    method="POST"
+    action="{{ url_for('edit_module',
+                       course_id=course_id,
+                       module_id=module.id) }}"
+    enctype="multipart/form-data"
+    class="space-y-5"
+  >
+    <input type="hidden" name="course_id" value="{{ course_id }}">
+
+    <div>
+      <label for="week_number" class="block font-medium text-gray-700 mb-1">
+        Week Number
+      </label>
+      <input
+        id="week_number"
+        name="week_number"
+        type="number"
+        required
+        value="{{ module.week_number }}"
+        class="w-full border rounded p-2"
+      />
+    </div>
+
+    <div>
+      <label for="description" class="block font-medium text-gray-700 mb-1">
+        Description
+      </label>
+      <textarea
+        id="description"
+        name="description"
+        rows="4"
+        required
+        class="w-full border rounded p-2"
+      >{{ module.description }}</textarea>
+    </div>
+
+    {% if files %}
+      <div class="mb-6">
+        <h2 class="text-lg font-semibold mb-2">Existing Attachments</h2>
+        <ul class="space-y-2">
+          {% for f in files %}
+            <li class="flex justify-between items-center bg-gray-100 p-2 rounded">
+              <a
+                href="/{{ f.file_url }}"
+                target="_blank"
+                class="text-blue-600 hover:underline truncate"
+              >
+                {{ f.original_filename }}
+              </a>
+              <a
+                href="{{ url_for('delete_module_file',
+                                 course_id=course_id,
+                                 module_id=module.id,
+                                 file_id=f.id) }}"
+                onclick="event.preventDefault();
+                         if (confirm('Delete this file?'))
+                           document.getElementById('del-mod-file-{{ f.id }}').submit();"
+                class="text-red-600 hover:underline text-sm"
+              >
+                Remove
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div id="file-section">
+      <label class="block font-medium text-gray-700 mb-1">
+        Add New Attachments
+      </label>
+      <div id="file-inputs">
+        <input
+          type="file"
+          name="files"
+          multiple
+          class="w-full border rounded p-2 mb-2"
+        />
+      </div>
+      <button
+        type="button"
+        id="add-more-files"
+        class="hidden text-blue-600 hover:underline text-sm"
+      >
+        + Add more
+      </button>
+    </div>
+
+    <div class="flex space-x-3 mt-6">
+      <button
+        type="submit"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
+      >
+        Update Module
+      </button>
+      <a
+        href="{{ url_for('manage_modules', course_id=course_id) }}"
+        class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded"
+      >
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+
+<script>
+(function(){
+  const container = document.getElementById('file-inputs');
+  const btn       = document.getElementById('add-more-files');
+  container.addEventListener('change', e => {
+    if (e.target.matches('input[type=file]') && e.target.files.length) {
+      btn.classList.remove('hidden');
+    }
+  });
+  btn.addEventListener('click', () => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.name = 'files'; inp.multiple = true;
+    inp.className = 'w-full border rounded p-2 mb-2';
+    container.appendChild(inp);
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-6 space-y-8">
+
+  <!-- Course Header + Actions -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <h1 class="text-4xl font-extrabold text-gray-800">{{ course.name }}</h1>
+      {% if course.description %}
+        <p class="mt-2 text-gray-600">{{ course.description }}</p>
+      {% endif %}
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="{{ url_for('edit_course', course_id=course.id) }}"
+         class="inline-flex items-center space-x-2 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg shadow-sm">
+        <!-- Edit Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+             stroke-linejoin="round" stroke-width="2"
+             d="M11 17h2m-1-1v1m4-8h2a2 2 0 012 2v8a2 2 0
+                01-2 2H7a2 2 0 01-2-2v-8a2 2 0 012-2h2m2-4V3"/>
+        </svg>
+        <span>Edit Course</span>
+      </a>
+      <a href="{{ url_for('create_module', course_id=course.id) }}"
+         class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+        <!-- Plus Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+             stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        <span>New Module</span>
+      </a>
+      <a href="{{ url_for('create_assignment', course_id=course.id) }}"
+         class="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+        <!-- Plus Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+             stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        <span>New Assignment</span>
+      </a>
+      <a href="{{ url_for('create_class', course_id=course.id) }}"
+         class="inline-flex items-center space-x-2 bg-yellow-600 hover:bg-yellow-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+        <!-- Calendar Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+             stroke-linejoin="round" stroke-width="2"
+             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z"/>
+        </svg>
+        <span>New Class</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Modules Card -->
+    <div class="bg-white p-6 rounded-lg shadow flex flex-col justify-between">
+      <div class="flex items-center space-x-4 mb-4">
+        <div class="p-3 bg-purple-100 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+               stroke-linejoin="round" stroke-width="2"
+               d="M12 8v4l3 3m6 1a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-500">Total Modules</p>
+          <p class="mt-1 text-3xl font-bold text-gray-800">{{ modules_count }}</p>
+        </div>
+      </div>
+      <a href="{{ url_for('manage_modules', course_id=course.id) }}"
+         class="mt-2 inline-block w-full text-center bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 rounded">
+        See Modules
+      </a>
+    </div>
+
+    <!-- Assignments Card -->
+    <div class="bg-white p-6 rounded-lg shadow flex flex-col justify-between">
+      <div class="flex items-center space-x-4 mb-4">
+        <div class="p-3 bg-indigo-100 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+               stroke-linejoin="round" stroke-width="2"
+               d="M9 12h6m2 8H7a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-500">Total Assignments</p>
+          <p class="mt-1 text-3xl font-bold text-gray-800">{{ assignments_count }}</p>
+        </div>
+      </div>
+      <a href="{{ url_for('course_assignments', course_id=course.id) }}"
+         class="mt-2 inline-block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded">
+        See Assignments
+      </a>
+    </div>
+
+    <!-- Students Card -->
+    <div class="bg-white p-6 rounded-lg shadow flex flex-col justify-between">
+      <div class="flex items-center space-x-4 mb-4">
+        <div class="p-3 bg-blue-100 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+               stroke-linejoin="round" stroke-width="2"
+               d="M5.121 17.804A13.937 13.937 0 0112 15c3.042 0
+                  5.824.99 8.121 2.804M15 11a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0
+                  11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-500">Enrolled Students</p>
+          <p class="mt-1 text-3xl font-bold text-gray-800">{{ students_count }}</p>
+        </div>
+      </div>
+      <a href="{{ url_for('assign_student', course_id=course.id) }}"
+         class="mt-2 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded">
+        See Students
+      </a>
+    </div>
+
+    <!-- Classes Card -->
+    <div class="bg-white p-6 rounded-lg shadow flex flex-col justify-between">
+      <div class="flex items-center space-x-4 mb-4">
+        <div class="p-3 bg-yellow-100 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-600" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+               stroke-linejoin="round" stroke-width="2"
+               d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-gray-500">Scheduled Classes</p>
+          <p class="mt-1 text-3xl font-bold text-gray-800">{{ classes_count }}</p>
+        </div>
+      </div>
+      <a href="{{ url_for('manage_classes', course_id=course.id) }}"
+         class="mt-2 inline-block w-full text-center bg-yellow-600 hover:bg-yellow-700 text-white font-medium py-2 rounded">
+        See Classes
+      </a>
+    </div>
+  </div>
+
+  <!-- Upcoming Classes Preview -->
+  <div class="space-y-6">
+    <h2 class="text-2xl font-semibold text-gray-800">Upcoming Classes</h2>
+    {% if upcoming_classes %}
+      <ul class="space-y-4">
+        {% for cls in upcoming_classes %}
+        <li class="bg-white p-4 rounded-lg shadow flex justify-between items-center">
+          <div>
+            <p class="font-medium text-gray-800">{{ cls.title }}</p>
+            <p class="text-sm text-gray-600">{{ cls.start_time.strftime('%b %d, %I:%M %p') }}</p>
+          </div>
+          <a href="{{ url_for('edit_class', course_id=course.id, class_id=cls.id) }}"
+             class="text-yellow-600 hover:underline text-sm font-medium">
+            Edit
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="mt-4 text-right">
+        <a href="{{ url_for('manage_classes', course_id=course.id) }}"
+           class="text-yellow-600 hover:underline text-sm font-medium">
+          View All Upcoming Classes →
+        </a>
+      </div>
+    {% else %}
+      <p class="text-gray-600">No upcoming classes scheduled.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

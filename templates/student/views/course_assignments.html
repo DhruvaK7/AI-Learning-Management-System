@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto mt-8 space-y-6">
+  <a
+    href="{{ url_for('student_course_landing', course_id=course_id) }}"
+    class="inline-block text-gray-600 hover:underline"
+  >← Back to Course</a>
+
+  <h1 class="text-3xl font-bold">Assignments</h1>
+
+  {% if assignments %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for a in assignments %}
+        <div class="bg-white shadow rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="text-xl font-semibold">{{ a.title }}</h2>
+            <p class="text-gray-600">Due {{ a.due_date.strftime('%Y-%m-%d %H:%M') }}</p>
+          </div>
+          <a
+            href="{{ url_for('student_view_assignment', course_id=course_id, assignment_id=a.id) }}"
+            class="mt-4 inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded"
+          >View Assignment</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-600">No assignments have been posted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

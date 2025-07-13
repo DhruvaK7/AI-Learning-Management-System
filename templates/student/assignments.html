@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 space-y-6">
+
+  <!-- Header + Back -->
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-2xl font-bold">{{ course.name }} – Assignments</h1>
+    <a href="{{ url_for('student_course_landing', course_id=course.id) }}"
+       class="text-gray-600 hover:underline text-sm">← Back to Course</a>
+  </div>
+
+  {% if assignments %}
+  <div class="bg-white rounded-lg shadow overflow-x-auto">
+    <table class="min-w-full table-auto">
+      <thead>
+        <tr class="bg-gray-50">
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Title</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Due Date</th>
+          <th class="px-6 py-3 text-left text-sm font-medium text-gray-500 uppercase">Status</th>
+          <th class="px-6 py-3 text-right text-sm font-medium text-gray-500 uppercase">Action</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        {% for a in assignments %}
+        <tr>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">{{ a.title }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
+            {{ a.due_date.strftime('%b %d, %I:%M %p') }}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm">
+            {% if submitted_counts.get(a.id) %}
+              <span class="inline-flex items-center px-2 py-1 rounded-full bg-green-100 text-green-800 text-xs">Submitted</span>
+            {% else %}
+              <span class="inline-flex items-center px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs">Pending</span>
+            {% endif %}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+            <a href="{{ url_for('view_assignment', course_id=course.id, assignment_id=a.id) }}"
+               class="text-indigo-600 hover:underline">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-md">
+      <p>No assignments posted for this course yet.</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

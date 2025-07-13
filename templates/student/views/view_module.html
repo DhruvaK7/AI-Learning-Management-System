@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto mt-8">
+  <a
+    href="{{ url_for('student_course_modules', course_id=course_id) }}"
+    class="inline-block text-gray-600 hover:underline mb-4"
+  >← Back to Modules</a>
+
+  <div class="bg-white shadow rounded-lg p-6 space-y-6">
+    <h1 class="text-2xl font-semibold">Week {{ module.week_number }}</h1>
+    <p class="text-gray-700">{{ module.description or 'No description.' }}</p>
+
+    {% if files %}
+      <div>
+        <h2 class="text-lg font-medium mb-2">Attachments</h2>
+        <ul class="space-y-2">
+          {% for f in files %}
+            <li>
+              <a
+                href="{{ url_for('static', filename=f.file_url.split('static/')[-1]) }}"
+                download
+                class="text-blue-600 hover:underline truncate block"
+              >
+                {{ f.original_filename }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <a
+        href="{{ url_for('download_module_files', course_id=course_id, module_id=module.week_number) }}"
+        class="inline-flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded"
+      >
+        <!-- Download Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round"
+             stroke-linejoin="round" stroke-width="2"
+             d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12v8m0 0l-3-3m3 3l3-3M12 4v8"/>
+        </svg>
+        <span>Download All</span>
+      </a>
+    {% else %}
+      <p class="text-gray-500 italic">No attachments for this module.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

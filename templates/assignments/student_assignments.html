@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Your Assignments</h1>
+<ul>
+  {% for a in assignments %}
+    <li>
+      <strong>{{ a.title }}</strong> – due {{ a.due_date }} 
+      (<a href="{{ url_for('assignments.download_assignment_files', assignment_id=a.id) }}">Download files</a>)
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

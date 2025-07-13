@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto p-6 bg-white shadow rounded">
+  <h1 class="text-2xl font-bold mb-4">Week {{ module.week_number }}</h1>
+  <p class="text-gray-800 mb-6">{{ module.description }}</p>
+
+  {% if module.files %}
+    <h2 class="text-lg font-semibold mb-2">Attachments</h2>
+    <ul class="list-disc list-inside space-y-1 mb-6">
+      {% for f in module.files %}
+      <li>
+        <a href="{{ f.file_url }}" target="_blank"
+           class="text-blue-600 hover:underline">
+          {{ f.original_filename }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="flex space-x-3">
+    <a href="{{ url_for('edit_module', course_id=course_id, module_id=module.id) }}"
+       class="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded">
+      Edit
+    </a>
+    <a href="{{ url_for('manage_modules', course_id=course_id) }}"
+       class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded">
+      Back to Modules
+    </a>
+  </div>
+</div>
+{% endblock %}

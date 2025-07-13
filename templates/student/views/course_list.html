@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto mt-8">
+  <h1 class="text-3xl font-bold mb-6">My Courses</h1>
+  {% if courses %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for c in courses %}
+        <div class="bg-white shadow rounded-lg p-6">
+          <h2 class="text-xl font-semibold mb-4">{{ c.name }}</h2>
+          <a
+            href="{{ url_for('student_course_landing', course_id=c.id) }}"
+            class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"
+          >Go to Course</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-600">You’re not enrolled in any courses.</p>
+  {% endif %}
+</div>
+{% endblock %}
