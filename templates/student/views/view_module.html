@@ -17,8 +17,8 @@
           {% for f in files %}
             <li>
               <a
-                href="{{ url_for('static', filename=f.file_url.split('static/')[-1]) }}"
-                download
+                href="{{ url_for('protected_uploads', filename=f.file_url) }}"
+                download="{{ f.original_filename }}"
                 class="text-blue-600 hover:underline truncate block"
               >
                 {{ f.original_filename }}

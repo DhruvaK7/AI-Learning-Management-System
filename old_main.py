@@ -42,15 +42,6 @@ app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER')
 mail = Mail(app)
 
 
-# ------------------- Database Connection -------------------
-
-def get_db_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",      # XAMPP default
-        database="lms"
-    )
 
 # ------------------- Auth Middleware -------------------
 

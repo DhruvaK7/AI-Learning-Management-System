@@ -5,7 +5,7 @@ load_dotenv()
 
 class Config:
     SECRET_KEY = os.getenv("FLASK_SECRET_KEY")
-    UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", "static/uploads/modules")
+    UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", "static/uploads")
     DB_HOST = os.getenv("DB_HOST", "localhost")
     DB_USER = os.getenv("DB_USER", "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")

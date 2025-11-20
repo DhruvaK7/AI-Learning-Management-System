@@ -36,8 +36,8 @@
                 {% for f in a.files %}
                   <li>
                     <a
-                      href="/{{ f.file_url }}"
-                      download
+                      href="{{ url_for('protected_uploads', filename=f.file_url) }}"
+                      download="{{ f.original_filename }}"
                       class="text-blue-600 hover:underline truncate block"
                     >
                       {{ f.original_filename }}
@@ -98,8 +98,8 @@
                 {% for f in a.files %}
                   <li>
                     <a
-                      href="/{{ f.file_url }}"
-                      download
+                      href="{{ url_for('protected_uploads', filename=f.file_url) }}"
+                      download="{{ f.original_filename }}"
                       class="text-blue-600 hover:underline truncate block"
                     >
                       {{ f.original_filename }}

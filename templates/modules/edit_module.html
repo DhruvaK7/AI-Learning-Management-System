@@ -6,7 +6,7 @@
     Edit Module – Week {{ module.week_number }}
   </h1>
 
-  {# ─── Hidden delete‐file forms ───────────────────────────────────────── #}
+  {# Hidden delete‑file forms #}
   {% for f in files %}
     <form
       id="del-mod-file-{{ f.id }}"
@@ -19,8 +19,8 @@
     ></form>
   {% endfor %}
 
-  {# ─── Main Edit Form ───────────────────────────────────────────────────── #}
-  <form 
+  {# Main Edit Form #}
+  <form
     method="POST"
     action="{{ url_for('edit_module',
                        course_id=course_id,
@@ -64,8 +64,8 @@
           {% for f in files %}
             <li class="flex justify-between items-center bg-gray-100 p-2 rounded">
               <a
-                href="/{{ f.file_url }}"
-                target="_blank"
+                href="{{ url_for('protected_uploads', filename=f.file_url) }}"
+                download="{{ f.original_filename }}"
                 class="text-blue-600 hover:underline truncate"
               >
                 {{ f.original_filename }}

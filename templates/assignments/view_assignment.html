@@ -13,7 +13,8 @@
     <ul class="list-disc list-inside mb-4">
       {% for f in assignment.files %}
         <li>
-          <a href="{{ f.url }}" target="_blank"
+          <a href="{{ url_for('protected_uploads', filename=f.file_url) }}"
+             download="{{ f.original_filename }}"
              class="text-blue-600 hover:underline">{{ f.name }}</a>
         </li>
       {% endfor %}
